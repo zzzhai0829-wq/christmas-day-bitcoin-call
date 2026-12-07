@@ -4,6 +4,11 @@
 // Writes the forecast entry to /output/entry.txt.
 // Deterministic: the text is fixed at build time, no network, no clock,
 // no randomness — every run produces byte-identical output.
+//
+// Entry format (per RULES.txt): one forecast text, 1-800 UTF-8 chars,
+// with a single Christmas Day price call, a range, a confidence level,
+// dated drivers and falsification conditions — the judge compares
+// entries two at a time on exactly those points.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
